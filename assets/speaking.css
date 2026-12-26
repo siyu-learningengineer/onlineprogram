@@ -3,7 +3,8 @@
 .sp h1,.sp h2,.sp h3,.sp p,.sp ul,.sp dl,.sp dd{margin:0}
 .sp ul{padding:0;list-style:none}
 
-/* Hero */
+/* Hero: the sky starts inside the header, so no line between them */
+.header{border-bottom:0}
 .sp-hero{position:relative;display:flex;flex-direction:column;margin-top:-1px;min-height:min(760px,calc(100svh - 111px));padding:26px var(--edge) 0;overflow:clip;background:linear-gradient(#4b9cd3 0,#7dbbe3 34%,#b9dcf1 68%,#e9f5fc 100%)}
 .sp-wave{position:absolute;inset:0;width:100%;height:100%}
 .sp-hero>:not(.sp-wave){position:relative;z-index:1}
