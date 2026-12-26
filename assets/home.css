@@ -6,7 +6,7 @@
 .home .header{border-bottom:0}
 .home main{display:flex;flex-direction:column;min-height:calc(100svh - 112px)}
 
-.world{--halo:1.,1.,1.;position:relative;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:470px;padding:0 var(--edge);overflow:clip;color:var(--navy);
+.world{--halo:1.,1.,1.;position:relative;margin-top:-1px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:470px;padding:0 var(--edge);overflow:clip;color:var(--navy);
   background:linear-gradient(#4b9cd3 0,#7dbbe3 34%,#b9dcf1 68%,#e9f5fc 100%)}
 .world-globe,.world-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .world-globe{-webkit-mask-image:linear-gradient(transparent,#000 72px);mask-image:linear-gradient(transparent,#000 72px);opacity:0;transition:opacity .9s}
