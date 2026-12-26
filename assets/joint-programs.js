@@ -19,10 +19,6 @@
       card.hidden = !matches;
       if (matches) visible++;
     });
-    count.replaceChildren(document.createTextNode(`${visible} 个项目 `));
-    const english = document.createElement('span');
-    english.lang = 'en';
-    english.textContent = `${visible} ${visible === 1 ? 'programme' : 'programmes'}`;
-    count.append(english);
+    count.textContent = document.documentElement.lang === 'en' ? `${visible} ${visible === 1 ? 'programme' : 'programmes'}` : `${visible} 个项目`;
   });
 })();

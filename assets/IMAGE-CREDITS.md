@@ -21,5 +21,5 @@ These sites informed the visual direction. No logos or brand artwork from these 
 
 # Fonts
 
-- `assets/fonts/latin-serif-bold.woff2`: Gelasio Bold, SIL Open Font License (`OFL-Gelasio.txt`).
+- `assets/fonts/latin-serif-regular.woff2`, `latin-serif-bold.woff2`: Gelasio Regular and Bold, SIL Open Font License (`OFL-Gelasio.txt`).
 - `assets/fonts/greeting-*.woff2`: Noto Sans subsets, SIL Open Font License (`OFL-NotoSans.txt`).

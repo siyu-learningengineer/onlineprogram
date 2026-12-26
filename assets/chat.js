@@ -1,4 +1,4 @@
-/* Shared tawk.to connection with an accessible bilingual launcher. */
+/* Shared tawk.to connection with an accessible launcher in the page's language. */
 window.Tawk_API = window.Tawk_API || {};
 window.Tawk_LoadStart = new Date();
 (function () {
@@ -12,27 +12,43 @@ window.Tawk_LoadStart = new Date();
   launcher.target = '_blank';
   launcher.rel = 'noopener';
   launcher.setAttribute('aria-expanded', 'false');
-  launcher.innerHTML = '<span class="support-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 21a11 11 0 1 0-18 3L4 29l9-3a11 11 0 0 0 13-5Z"/><path d="M10 13h12M10 18h8"/></svg></span><span><strong>在线咨询</strong><small lang="en">Chat with us</small></span><span class="support-unread" hidden aria-hidden="true">•</span>';
+  var EN = document.documentElement.lang === 'en';
+  var words = EN ? {
+    help: 'Help', chat: 'Chat with us', panel: 'Help', close: 'Close', hello: 'Hello! How can we help?',
+    lead: 'Ask us about courses, languages or studying abroad.', start: 'Start chatting', leave: 'Leave your details (optional)',
+    name: 'Name', method: 'How should we contact you?', email: 'Email', phone: 'Phone', phoneLong: 'Phone, with country code', wechat: 'WeChat', wechatLong: 'WeChat ID', whatsappLong: 'WhatsApp, with country code',
+    note: 'By submitting, you allow our team to contact you using these details.', submit: 'Submit',
+    wait: 'Connecting. Please try again shortly.', missing: 'Enter your name and one contact detail.', sending: 'Sending…',
+    failed: 'Could not submit. Please retry or start a chat.', sent: 'Submitted. Our team can contact you using your chosen method.'
+  } : {
+    help: '在线咨询', chat: '在线咨询', panel: '在线帮助', close: '关闭', hello: '你好，需要帮助吗？',
+    lead: '课程、语言学习或留学问题，都可以在这里咨询。', start: '开始咨询', leave: '留下联系方式（可选）',
+    name: '姓名', method: '联系方式（任选一种）', email: '邮箱', phone: '电话', phoneLong: '电话（含国家区号）', wechat: '微信', wechatLong: '微信号', whatsappLong: 'WhatsApp（含国家区号）',
+    note: '提交后，客服可通过所选方式联系你。', submit: '提交',
+    wait: '客服正在连接，请稍后重试。', missing: '请填写姓名和一种联系方式。', sending: '正在提交…',
+    failed: '未能提交，请重试或直接在线咨询。', sent: '已提交，我们会通过所选方式联系你。'
+  };
+  launcher.innerHTML = '<span class="support-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 21a11 11 0 1 0-18 3L4 29l9-3a11 11 0 0 0 13-5Z"/><path d="M10 13h12M10 18h8"/></svg></span><strong>' + words.chat + '</strong><span class="support-unread" hidden aria-hidden="true">•</span>';
   // One labelled landmark holds the button and its panel.
   var help = document.createElement('aside');
-  help.setAttribute('aria-label', '在线咨询 / Help');
+  help.setAttribute('aria-label', words.help);
   document.body.appendChild(help);
   help.appendChild(launcher);
   var panel = document.createElement('section');
   panel.className = 'chat-panel';
   panel.hidden = true;
-  panel.setAttribute('aria-label', '在线帮助 / Help');
-  panel.innerHTML = `<button type="button" class="support-close" aria-label="关闭 / Close">×</button>
-    <h2>你好，需要帮助吗？<small lang="en">Hello! How can we help?</small></h2>
-    <p>课程、语言学习或留学问题，都可以在这里咨询。<small lang="en">Ask us about courses, languages or studying abroad.</small></p>
-    <button type="button" class="support-chat">开始咨询 / Start chatting</button>
-    <details><summary>留下联系方式（可选）<small lang="en">Leave your details (optional)</small></summary>
+  panel.setAttribute('aria-label', words.panel);
+  panel.innerHTML = `<button type="button" class="support-close" aria-label="${words.close}">×</button>
+    <h2>${words.hello}</h2>
+    <p>${words.lead}</p>
+    <button type="button" class="support-chat">${words.start}</button>
+    <details><summary>${words.leave}</summary>
       <form>
-        <label>姓名 / Name<input name="customer" required maxlength="100" autocomplete="name"></label>
-        <label>联系方式（任选一种） / Contact method<select name="method"><option value="email">邮箱 / Email</option><option value="telephone">电话 / Phone</option><option value="wechat">微信 / WeChat</option><option value="whatsapp">WhatsApp</option></select></label>
-        <label class="support-value-label">邮箱 / Email<input name="contact" type="email" required maxlength="200" autocomplete="email"></label>
-        <p class="support-note">提交后，客服可通过所选方式联系你。<small lang="en">By submitting, you allow our team to contact you using these details.</small></p>
-        <button type="submit">提交 / Submit</button>
+        <label>${words.name}<input name="customer" required maxlength="100" autocomplete="name"></label>
+        <label>${words.method}<select name="method"><option value="email">${words.email}</option><option value="telephone">${words.phone}</option><option value="wechat">${words.wechat}</option><option value="whatsapp">WhatsApp</option></select></label>
+        <label class="support-value-label">${words.email}<input name="contact" type="email" required maxlength="200" autocomplete="email"></label>
+        <p class="support-note">${words.note}</p>
+        <button type="submit">${words.submit}</button>
         <p class="support-feedback" role="status"></p>
       </form>
     </details>`;
@@ -59,7 +75,7 @@ window.Tawk_LoadStart = new Date();
   var method = form.elements.method;
   var contact = form.elements.contact;
   method.addEventListener('change', function () {
-    var labels = {email:'邮箱 / Email', telephone:'电话（含国家区号） / Phone with country code', wechat:'微信号 / WeChat ID', whatsapp:'WhatsApp（含国家区号） / WhatsApp with country code'};
+    var labels = {email: words.email, telephone: words.phoneLong, wechat: words.wechatLong, whatsapp: words.whatsappLong};
     panel.querySelector('.support-value-label').firstChild.textContent = labels[method.value];
     contact.type = method.value === 'email' ? 'email' : method.value === 'wechat' ? 'text' : 'tel';
     contact.autocomplete = method.value === 'email' ? 'email' : method.value === 'wechat' ? 'off' : 'tel';
@@ -68,16 +84,16 @@ window.Tawk_LoadStart = new Date();
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var feedback = panel.querySelector('.support-feedback');
-    if (!ready) { feedback.textContent = '客服正在连接，请稍后重试。 / Connecting. Please try again shortly.'; return; }
+    if (!ready) { feedback.textContent = words.wait; return; }
     var name = form.elements.customer.value.trim();
     var value = contact.value.trim();
-    if (!name || !value) { feedback.textContent = '请填写姓名和一种联系方式。 / Enter your name and one contact detail.'; return; }
+    if (!name || !value) { feedback.textContent = words.missing; return; }
     var submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
-    feedback.textContent = '正在提交… / Sending…';
+    feedback.textContent = words.sending;
     api.setAttributes({'contact-name':name, 'contact-method':method.value, 'contact-detail':value}, function (error) {
       submit.disabled = false;
-      feedback.textContent = error ? '未能提交，请重试或直接在线咨询。 / Could not submit. Please retry or start a chat.' : '已提交，我们会通过所选方式联系你。 / Submitted. Our team can contact you using your chosen method.';
+      feedback.textContent = error ? words.failed : words.sent;
       if (!error) { form.elements.customer.value = ''; contact.value = ''; }
     });
   });

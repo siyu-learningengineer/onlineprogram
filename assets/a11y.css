@@ -18,8 +18,11 @@ body .dropdown a:focus-visible{outline-offset:-3px!important;box-shadow:none!imp
 .header,.interactive-home .header,.header .brand,.header .brand small,.header .brand-icon>span,.header nav>a,.header nav>a:first-child,.header nav>.nav-drop>summary,.header nav>a:hover,.header nav>.nav-drop>summary:hover{color:var(--ink-navy)}
 .header .brand-icon i{background:var(--ink-navy)}
 .header .dropdown a,.header .dropdown a:hover{color:#fff}
-.header .dropdown a:hover .nav-zh{text-decoration:underline;text-underline-offset:5px}
+.header .dropdown a:hover .nav-text{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:1250px){.header nav>a,.header nav>a:first-child,.header nav>.nav-drop>summary{border-bottom-color:#01216966}}
+
+/* One divider under the navigation bar, the same on every page */
+body .header{border-bottom:2px solid var(--ink-navy)}
 
 /* 1.4.3 Text colours that fell short */
 .section-head>p,.dest-section .section-head>p,.hero p,.detail-hero p,.detail-card p,.notice,footer p,footer small,.breadcrumb,.category-page>p{color:var(--ink-muted)}

@@ -1,7 +1,9 @@
 /* Homepage globe: a real-time Earth (one WebGL shader, no libraries).
-   It turns continuously and carries a bilingual label for every study destination.
+   It turns continuously and carries a label for every study destination, in the page's language.
    Drag to spin it any way round; point at a label or at the list to stop on that place. */
 (() => {
+  const EN = document.documentElement.lang === 'en';
+  const ASSETS = document.currentScript.src.replace(/home\.js.*$/, '');
   const hero = document.querySelector('.world');
   if (!hero) return;
   const canvas = hero.querySelector('.world-globe');
@@ -320,8 +322,8 @@
 
   function apply() {
     toggle.classList.toggle('is-paused', paused);
-    toggle.querySelector('span').textContent = paused ? '转动' : '暂停';
-    toggle.setAttribute('aria-label', paused ? '转动地球' : '暂停转动地球');
+    toggle.querySelector('span').textContent = EN ? (paused ? 'Spin' : 'Pause') : (paused ? '转动' : '暂停');
+    toggle.setAttribute('aria-label', EN ? (paused ? 'Spin the globe' : 'Pause the globe') : (paused ? '转动地球' : '暂停转动地球'));
     wake();
   }
   toggle.closest('.world-controls').hidden = false;
@@ -334,7 +336,7 @@
 
   layout(); highlight([origin]); dwellUntil = performance.now() + 2600; apply();
   const big = innerWidth*Math.min(devicePixelRatio || 1, 2) > 1000;
-  const load = src => { const image = new Image(); image.src = 'assets/globe/' + src; return image.decode().then(() => image); };
+  const load = src => { const image = new Image(); image.src = ASSETS + 'globe/' + src; return image.decode().then(() => image); };
   Promise.all([load(big ? 'earth-4096.webp' : 'earth-2048.webp'), load(big ? 'clouds-2048.webp' : 'clouds-1024.webp')])
     .then(([day, cloud]) => start(day, cloud)).catch(error => console.warn('Globe unavailable', error));
   })();

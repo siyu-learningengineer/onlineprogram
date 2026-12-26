@@ -1,7 +1,13 @@
-/* Site-wide type: Chinese in Microsoft YaHei, Latin always in Georgia Bold.
+/* Site-wide type: Chinese in Microsoft YaHei, English in Georgia.
+   English headings are bold; all other English is regular weight.
    'OP Latin' only answers for Latin letters and digits, so mixed text needs no extra markup.
-   Devices without Georgia load a metric-compatible bold serif (Gelasio, OFL). */
-@font-face{font-family:'OP Latin';font-weight:100 900;font-display:swap;src:local('Georgia Bold'),local('Georgia-Bold'),url(fonts/latin-serif-bold.woff2) format('woff2');unicode-range:U+0021-007E,U+00A9,U+00C0-024F,U+1E00-1EFF}
+   Devices without Georgia load a metric-compatible serif (Gelasio, OFL). */
+@font-face{font-family:'OP Latin';font-weight:100 500;font-display:swap;src:local('Georgia'),url(fonts/latin-serif-regular.woff2) format('woff2');unicode-range:U+0021-007E,U+00A9,U+00C0-024F,U+1E00-1EFF}
+@font-face{font-family:'OP Latin';font-weight:501 900;font-display:swap;src:local('Georgia Bold'),local('Georgia-Bold'),url(fonts/latin-serif-bold.woff2) format('woff2');unicode-range:U+0021-007E,U+00A9,U+00C0-024F,U+1E00-1EFF}
 body,body *{font-family:'OP Latin','Microsoft YaHei','微软雅黑','PingFang SC','Noto Sans SC',sans-serif!important}
-.nav-en,[lang=en]{font-weight:700}
+/* English pages: regular everywhere, bold only for headings and the wordmark. */
+html[lang=en] body,html[lang=en] body *{font-weight:400!important}
+html[lang=en] body :is(h1,h2,h3,h4),html[lang=en] body :is(h1,h2,h3,h4) *,html[lang=en] body .brand,html[lang=en] body .brand>span,html[lang=en] body .brand>span>span,html[lang=en] body .brand-icon *{font-weight:700!important}
+/* Chinese pages: English phrases inside running text stay regular too. */
+html[lang^=zh] body [lang=en]:not(.brand *,:is(h1,h2,h3,h4) *,h1,h2,h3,h4){font-weight:400!important}
 .header .brand-icon{letter-spacing:-.04em;font-weight:700;padding-right:9px}
