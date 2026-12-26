@@ -37,7 +37,8 @@
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
 
   const view = { lon: 128, tilt: leanFor(128) };
-  let W = 0, H = 0, dpr = 1, gpr = 1, quality = 1, slow = 0, cx = 0, cy = 0, R = 0;
+  let W = 0, H = 0, dpr = 1, gpr = 1, quality = 1, settled = false, cx = 0, cy = 0, R = 0;
+  const slow = { sum: 0, n: 0, before: 0, quality: 1 };
   let speed = 0, tiltSpeed = 0, flight = null, active = null, dwellUntil = 0, restUntil = 0, last = 0;
   let paused = reduced.matches, held = null, overGlobe = false, drag = null, dragged = false;
   let gapX = 13, visible = true, frame = 0, gl = null, uniforms = null, ready = false;
@@ -230,12 +231,21 @@
     if (auto && now > restUntil) view.tilt += (leanFor(view.lon) - view.tilt)*(1 - Math.exp(-dt*1.1));
     return auto || Math.abs(speed) > .05 || Math.abs(tiltSpeed) > .05;
   }
+  // Slow graphics hardware: draw the Earth with fewer pixels so it keeps turning smoothly.
+  // If fewer pixels do not help, something else is slow, so go back to the sharper picture.
+  function pace(gap) {
+    if (!ready || settled || !gap || gap > 250) return;
+    slow.sum += gap;
+    if (++slow.n < 45) return;
+    const mean = slow.sum/slow.n; slow.sum = slow.n = 0;
+    if (slow.before && mean > slow.before*.85) { quality = slow.quality; settled = true; layout(); }
+    else if (mean > 34 && quality > .5) { slow.before = mean; slow.quality = quality; quality *= .75; layout(); }
+    else slow.before = 0;
+  }
   function render(now) {
     frame = 0;
     const gap = last ? now - last : 0, dt = Math.min(.12, gap/1000); last = now;
-    // Slow graphics hardware: draw the Earth with fewer pixels so it keeps turning smoothly.
-    slow = gap > 34 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 24 && quality > .4) { quality *= .75; slow = 0; layout(); }
+    pace(gap);
     const moving = move(now, dt);
     if (ready) {
       gl.viewport(0, 0, canvas.width, canvas.height);

@@ -11,6 +11,10 @@
 .world-globe,.world-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .world-globe{-webkit-mask-image:linear-gradient(transparent,#000 72px);mask-image:linear-gradient(transparent,#000 72px);opacity:0;transition:opacity .9s}
 .is-live .world-globe{opacity:1}
+/* Labels, routes and buttons arrive together with the Earth, not before it. */
+.world-stage,.world-lines{transition:opacity .9s}
+.world:not(.is-live) :is(.world-stage,.world-lines){opacity:0;pointer-events:none}
+.world:not(.is-live) .world-controls{visibility:hidden}
 .world-copy{position:relative;z-index:3;padding:28px 0 34px}
 .world h1{margin:0;font-size:clamp(46px,min(6.5vw,12.2svh),108px);line-height:1.18;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
 .world h1 span{display:block;white-space:nowrap}
