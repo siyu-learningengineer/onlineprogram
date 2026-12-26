@@ -38,6 +38,14 @@
 - 暂停的服务（雅思 / 托福 / 多邻国、小语种）保留在页面里，去掉 `hidden data-service-paused="true"` 即可恢复
 - 旧首页的 `cover.css`、`cover.js`、`cover-media.js`、`skyline.svg` 和 `assets/mascot` 已不再被引用
 
+## 外教口语页
+
+- 结构 `speaking.html`，样式 `assets/speaking.css`，脚本 `assets/speaking.js`
+- 师资介绍目前收起，只显示一句说明。资料齐了以后，在 `speaking.html` 里删掉 `sp-grid` 的 `hidden` 和 `sp-teachers` 的 `is-pending`
+- 每位老师是 `sp-grid` 里的一个 `<li class="sp-teacher">`，可以增减，版面自动排列。照片放在 `assets/teachers/`，竖图 2:3，脸在上半部分；替换方法写在 `speaking.html` 的注释里
+- 首屏声波几秒后自动停下，鼠标经过时再动
+- 背景纹理在 `assets/textures/`：声波线条和半透明色层是 SVG，颗粒是 PNG，都带透明度，换底色时不用重做
+
 ## 无障碍（WCAG 2.2 AA）
 
 `assets/a11y.css` 在每一页最后加载，集中处理对比度、焦点框、点击区域、窄屏和字号。维护时请注意：

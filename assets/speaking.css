@@ -1,0 +1,98 @@
+/* 外教口语: one voice, from a thread on the left to full volume on the right. */
+.sp{--navy:#012169;--sky:#4b9cd3;--teal:#00626f;--muted:#46586a;--edge:max(7%,calc((100vw - 1380px)/2));color:var(--navy)}
+.sp h1,.sp h2,.sp h3,.sp p,.sp ul,.sp dl,.sp dd{margin:0}
+.sp ul{padding:0;list-style:none}
+
+/* Hero */
+.sp-hero{position:relative;display:flex;flex-direction:column;margin-top:-1px;min-height:min(760px,calc(100svh - 111px));padding:26px var(--edge) 0;overflow:clip;background:linear-gradient(#4b9cd3 0,#7dbbe3 34%,#b9dcf1 68%,#e9f5fc 100%)}
+.sp-wave{position:absolute;inset:0;width:100%;height:100%}
+.sp-hero>:not(.sp-wave){position:relative;z-index:1}
+.sp-crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy)}
+.sp-crumb a{display:inline-flex;align-items:center;min-height:28px;text-decoration:underline;text-underline-offset:4px}
+.sp-title{margin-top:clamp(22px,5svh,52px)!important;font-size:clamp(42px,min(6.4vw,11.4svh),100px);line-height:1.17;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.sp-title>span{display:block}
+.sp-title .sp-name{margin-bottom:14px;font-size:clamp(20px,1.9vw,28px);line-height:1.4;letter-spacing:0}
+.sp-name [lang=en]{margin-left:12px;font-size:.86em}
+.sp-lead{max-width:25em;margin-top:18px!important;font-size:18px;line-height:1.8;color:var(--navy)}
+.sp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:2px solid var(--navy);border-radius:26px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.sp-btn:hover{background:#0b3a86;border-color:#0b3a86}
+.sp-btn-light{background:#fff;color:var(--navy)}
+.sp-btn-light:hover{background:#e3f0f9;border-color:var(--navy)}
+.sp .sp-btn:focus-visible{border-radius:26px}
+
+/* Shared pieces */
+.sp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.sp h2{font-size:clamp(32px,3.7vw,56px);line-height:1.25;font-weight:700;letter-spacing:-.02em;color:inherit}
+.sp-head [lang=en]{font-size:clamp(19px,1.7vw,25px)}
+.sp-what span,.sp-lead span{display:inline-block}
+.sp-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Teachers: portraits step upwards to the right, details float on a translucent panel */
+.sp-teachers{position:relative;padding:clamp(60px,7vw,104px) var(--edge) clamp(150px,17vw,250px);isolation:isolate;background:linear-gradient(#e9f5fc 0,#d3e9f7 45%,#a8d1ee 100%)}
+/* Textures fade in, so neither section starts with a hard edge. */
+.sp-teachers:before,.sp-practice:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 260px);mask-image:linear-gradient(transparent,#000 260px)}
+.sp-teachers:before{background:url(textures/grain.png),url(textures/voice-light.svg) center/cover no-repeat}
+.sp-practice:before{background:url(textures/grain.png),url(textures/voice-dark.svg) center/cover no-repeat}
+.sp-intro{max-width:30em;text-wrap:pretty;margin-top:12px!important;font-size:17px;line-height:1.8;color:var(--navy)}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px clamp(20px,2.2vw,32px);margin-top:clamp(28px,3.4vw,48px)!important}
+.sp-teacher{position:relative;display:flex;align-items:flex-end;min-height:clamp(560px,45vw,660px);padding:14px;border-radius:18px;overflow:hidden;background:#0b3a86;box-shadow:0 0 0 1px #ffffffb3,0 24px 48px #01216926}
+.sp-photo{position:absolute;inset:0}
+.sp-photo canvas,.sp-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sp-photo span{position:absolute;left:18px;top:18px;padding:4px 12px;border-radius:14px;background:#ffffffe0;color:var(--navy);font-size:14px;line-height:1.6}
+.sp-info{position:relative;width:100%;padding:18px 20px 20px;border-radius:12px;background:#ffffffdb;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffffb3}
+.sp-info h3{font-size:25px;line-height:1.4;font-weight:700;color:var(--navy)}
+.sp-info dl{margin:8px 0 10px}
+.sp-info dl>div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;padding:3px 0;font-size:16px;line-height:1.65}
+.sp-info dt{color:#3c5068}
+.sp-info dd{color:var(--navy);font-weight:700}
+.sp-info p{font-size:16px;line-height:1.75;color:#2a3f58}
+
+/* While the teacher cards are put away: just the heading and one line */
+.sp-grid[hidden]{display:none}
+.sp-teachers.is-pending{padding-bottom:clamp(170px,19vw,290px)}
+.sp-teachers.is-pending .sp-intro{max-width:none;margin-top:18px!important;font-size:clamp(18px,1.6vw,23px)}
+
+/* Practice: rises over the teachers as layered translucent waves, then settles into navy */
+.sp-practice{position:relative;isolation:isolate;padding:clamp(40px,4vw,64px) var(--edge) 124px;color:#fff;background:linear-gradient(#012169,#01184f)}
+.sp-crest{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(90px,12vw,190px);display:block}
+.sp-practice .sp-head [lang=en]{color:#b9dcf4}
+.sp-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.5vw,22px);margin-top:clamp(26px,3vw,44px)!important}
+.sp-bento>li{grid-column:span 7;display:flex;flex-direction:column;justify-content:space-between;gap:34px;min-height:clamp(250px,21vw,310px);padding:clamp(22px,2.3vw,36px);border-radius:18px;background:#ffffff1c;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:inset 0 0 0 1px #ffffff4d}
+.sp-bento>li:nth-child(4n+2),.sp-bento>li:nth-child(4n+3){grid-column:span 5}
+.sp-bento>li:nth-child(2){background:#0f8c9b3d}
+.sp-bento>li:nth-child(3){background:#4b9cd34d}
+.sp-line{font-size:clamp(26px,2.9vw,43px);line-height:1.22;color:#fff;text-wrap:balance}
+.sp-bento>li:nth-child(4n+2) .sp-line,.sp-bento>li:nth-child(4n+3) .sp-line{font-size:clamp(26px,2.45vw,36px)}
+.sp-gloss{margin-top:12px!important;font-size:16px;line-height:1.7;color:#f1f8fd}
+.sp-bento h3{font-size:clamp(21px,1.7vw,25px);line-height:1.4;font-weight:700;color:#fff}
+.sp-what{margin-top:6px!important;font-size:16px;line-height:1.75;color:#f1f8fd}
+/* The correction is the one light panel: this is what a lesson actually does. */
+.sp-bento>.sp-fix{background:#fffffff0;color:var(--navy)}
+.sp-fix .sp-line{color:var(--teal)}
+.sp-fix h3{color:var(--navy)}
+.sp-fix .sp-gloss,.sp-fix .sp-what{color:#3c5068}
+.sp-line del,.sp-line ins{display:block;text-decoration:none}
+.sp-line del{margin-bottom:8px;font-size:.62em;color:#5b6b7b;text-decoration:line-through;text-decoration-thickness:2px}
+.sp-ask{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:clamp(40px,4.6vw,64px)}
+.sp-ask p{font-size:20px;line-height:1.7;color:#fff}
+
+@media(min-width:1050px){
+  .sp-intro{max-width:36em}
+  .sp-teacher:nth-child(3n+1){margin-top:112px}
+  .sp-teacher:nth-child(3n+2){margin-top:56px;margin-bottom:56px}
+  .sp-teacher:nth-child(3n){margin-bottom:112px}
+  .sp-grid{margin-top:-14px!important}
+  .sp-grid:has(>:nth-child(3)){margin-top:-24px!important}
+}
+@media(max-width:1250px){.sp-hero{min-height:min(760px,calc(100svh - 85px))}}
+@media(max-width:760px){
+  .sp-hero{min-height:0;padding-bottom:210px}
+  .sp-title{font-size:min(12.6vw,64px)}
+  .sp-name [lang=en]{display:block;margin:2px 0 0}
+  .sp-lead{font-size:17px}
+  .sp-actions{gap:12px}
+  .sp-btn{padding:0 21px}
+  .sp-teacher{min-height:540px}
+  .sp-bento>li,.sp-bento>li:nth-child(n){grid-column:1/-1;min-height:0;gap:26px}
+}
