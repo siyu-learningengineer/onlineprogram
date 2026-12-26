@@ -24,12 +24,27 @@
 
 当前使用 Online Program 作为暂定名称。尚未提供 PDF、正式品牌、联系方式、师资资料或报价，因此页面未虚构相关信息，也没有未连接后台的咨询表单。收到资料后可替换文案与图片，添加真实咨询渠道。
 
-字体使用 Google Fonts Noto Sans SC，加载失败时自动使用系统字体。导航支持键盘、Escape 关闭、移动端菜单和减弱动画偏好。
+全站中文使用微软雅黑，英文使用 Georgia 加粗，统一由 `assets/typography.css` 控制。没有微软雅黑的设备（多数 Mac 和手机）显示苹方等系统黑体；没有 Georgia 的设备加载同字宽的 Gelasio Bold。导航支持键盘、Escape 关闭、移动端菜单和减弱动画偏好。
 
-## Current cover release
+## 首页设计
 
-Seven services: IELTS/TOEFL/Duolingo/PTE, world languages, foreign teacher speaking, research/writing, study abroad, visas, and arrival support. Colored service cards and matching line icons follow the supplied palette. Seven mascot states, including a curious research expression, respond to interaction. The visible instruction below the character is removed. Fourteen greetings cycle automatically every 1.5 seconds with rotating colors and fades; reduced-motion settings retain timed words without fades.
+首页是一片天空和一个实时渲染的地球。地球持续自转（约一分钟一圈），每个留学地区在地球上有中英文标签，转到正面的地区依次高亮并显示当地问候语。鼠标可以抓住地球往任意方向拖动、甩动；指向标签时停下，点击进入对应页面；指向左侧目的地列表时地球转到该地。右上角按钮可暂停。五项服务排在地平线下方。
 
-Expression prompts: `assets/mascot/prompts.json`. Optional greeting video remains unset.
+- 结构 `index.html`，样式 `assets/home.css`，地球 `assets/home.js`（WebGL，不依赖第三方库）
+- 地区的坐标、中英文名、标签方向和问候语写在 `index.html` 的 `.spot` 链接上；转速是 `home.js` 开头的 `SPIN`（每秒度数）
+- 系统设置了“减弱动态效果”时，地球默认静止，点“转动”按钮开始
+- 显卡较慢时自动降低地球的清晰度，保证转动流畅
+- 浏览器不支持 WebGL 时只显示天空背景，文字和链接照常可用
+- 暂停的服务（雅思 / 托福 / 多邻国、小语种）保留在页面里，去掉 `hidden data-service-paused="true"` 即可恢复
+- 旧首页的 `cover.css`、`cover.js`、`cover-media.js`、`skyline.svg` 和 `assets/mascot` 已不再被引用
 
-Homepage now contains only the interactive cover. Bilingual card titles link to detail or category pages; all prior lower sections remain available on services.html. Skyline SVG is decorative, translucent, and arranged along a curved horizon.
+## 无障碍（WCAG 2.2 AA）
+
+`assets/a11y.css` 在每一页最后加载，集中处理对比度、焦点框、点击区域、窄屏和字号。维护时请注意：
+
+- 导航栏浅蓝底（#4b9cd3）上用深蓝字（#012169，5.2:1）；白字只有 3.0:1，不达标
+- 正文与背景至少 4.5:1；24px 以上或 18.66px 以上粗体至少 3:1
+- 英文内容加 `lang="en"`；每页只有一个 `h1`
+- 地球的拖动操作有方向按钮替代，自动转动可暂停
+- 在线咨询面板的样式名是 `chat-panel`，不要和内容区的 `support-panel` 混用
+- 点“开始咨询”后打开的聊天窗口由 tawk.to 提供，其字体和无障碍情况不受本站控制

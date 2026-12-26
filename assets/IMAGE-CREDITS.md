@@ -13,3 +13,13 @@ Use case: stylized-concept. Asset: premium international education website hero 
 - https://www.microsoft.com/
 
 These sites informed the visual direction. No logos or brand artwork from these companies are used.
+
+# Homepage globe
+
+- `assets/globe/earth-*.webp`: NASA Blue Marble imagery (public domain), via the three-globe package.
+- `assets/globe/clouds-*.webp`: cloud layer by Tom Patterson, shadedrelief.com (public domain), via turban/webgl-earth.
+
+# Fonts
+
+- `assets/fonts/latin-serif-bold.woff2`: Gelasio Bold, SIL Open Font License (`OFL-Gelasio.txt`).
+- `assets/fonts/greeting-*.woff2`: Noto Sans subsets, SIL Open Font License (`OFL-NotoSans.txt`).

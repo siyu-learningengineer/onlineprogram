@@ -1,0 +1,110 @@
+/* Homepage: sky, a live Earth, and the five services along the horizon. */
+@font-face{font-family:'OP Greeting';font-weight:100 900;font-display:swap;src:url(fonts/greeting-ko.woff2) format('woff2');unicode-range:U+AC00-D7AF}
+@font-face{font-family:'OP Greeting';font-weight:100 900;font-display:swap;src:url(fonts/greeting-ja.woff2) format('woff2');unicode-range:U+3040-30FF}
+
+.home{--navy:#012169;--sky:#4b9cd3;--edge:max(5%,calc((100vw - 1740px)/2))}
+.home .header{border-bottom:0}
+.home main{display:flex;flex-direction:column;min-height:calc(100svh - 112px)}
+
+.world{--halo:1.,1.,1.;position:relative;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:470px;padding:0 var(--edge);overflow:clip;color:var(--navy);
+  background:linear-gradient(#4b9cd3 0,#7dbbe3 34%,#b9dcf1 68%,#e9f5fc 100%)}
+.world-globe,.world-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.world-globe{-webkit-mask-image:linear-gradient(transparent,#000 72px);mask-image:linear-gradient(transparent,#000 72px);opacity:0;transition:opacity .9s}
+.is-live .world-globe{opacity:1}
+.world-copy{position:relative;z-index:3;padding:28px 0 34px}
+.world h1{margin:0;font-size:clamp(46px,min(6.5vw,12.2svh),108px);line-height:1.18;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.world h1 span{display:block;white-space:nowrap}
+.world-en{margin:14px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.3;color:var(--navy)}
+.world-go{margin-top:clamp(20px,4svh,40px);max-width:560px}
+.world-go h2{margin:0 0 8px;font-size:17px;line-height:1.6;font-weight:700;letter-spacing:0;color:var(--navy)}
+.world-go ul{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0;list-style:none}
+.world-go a{display:block;padding:4px 0;font-size:18px;line-height:1.6;color:var(--navy);border-bottom:2px solid transparent}
+.world-go a:hover,.world-go a.is-here{border-color:var(--navy)}
+.world-stage{--d:min(47vw,calc((100svh - 296px)*1.1));position:absolute;z-index:3;top:34px;right:max(84px,calc(var(--edge) + 14px));width:var(--d);min-width:500px;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.world-stage.is-held{cursor:grabbing}
+.world-stage.is-held .spot{pointer-events:none}
+.world-lines{z-index:2}
+
+/* Bilingual labels riding on the globe. The link's origin is the exact place; the tag hangs to one side. */
+.spot{position:absolute;left:0;top:0;width:0;height:0;color:#fff;visibility:hidden}
+.spot:before{content:'';position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #01216999}
+.spot-tag{position:absolute;display:block;padding:4px 10px 5px;border-radius:7px;background:#012169d1;white-space:nowrap;line-height:1.3;box-shadow:0 0 0 1px #ffffff4d;transition:opacity .2s,visibility .2s}
+.spot-left .spot-tag{right:13px;top:0;transform:translateY(-50%)}
+.spot-right .spot-tag{left:13px;top:0;transform:translateY(-50%)}
+.spot-top .spot-tag{bottom:13px;left:0;transform:translateX(-72%)}
+.spot-bottom .spot-tag{top:13px;left:0;transform:translateX(-72%)}
+.spot-word{display:none;font-size:25px;line-height:1.35;font-weight:700}
+.spot-zh{display:block;font-size:16px;font-weight:700}
+.spot-en{display:block;font-size:13px}
+.spot.is-active{z-index:2;color:var(--navy)}
+.spot.is-active .spot-tag{padding:7px 14px 9px;background:#fff;box-shadow:0 8px 26px #01163a66}
+.spot.is-active .spot-word{display:block}
+.spot:hover{z-index:3}
+.home .spot-word{font-family:'OP Latin','Microsoft YaHei','微软雅黑','PingFang SC','OP Greeting','Noto Sans SC',sans-serif!important}
+.spot{opacity:0;transition:opacity .25s,visibility .25s}
+.spot.is-front{opacity:1;visibility:visible}
+/* A label that would touch another one, or leave the picture, tucks away and leaves its dot. */
+.spot.is-tucked .spot-tag{opacity:0;visibility:hidden}
+.world-controls{position:absolute;z-index:4;right:24px;top:14px;display:flex;gap:6px}
+.world-controls[hidden]{display:none}
+.world-controls button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:40px;min-height:40px;padding:0 11px;border:1px solid #012169;border-radius:20px;background:#fff;color:#012169;font-size:15px;font-weight:700;cursor:pointer}
+.world-controls button:hover{background:#012169;color:#fff}
+.world-controls button:focus-visible{border-radius:20px}
+.world-controls svg{width:14px;height:14px;fill:currentColor}
+.world-toggle .icon-play,.world-toggle.is-paused .icon-pause{display:none}
+.world-toggle.is-paused .icon-play{display:inline}
+
+/* Services. The last 252px stay free: the chat button sits there. */
+.services{position:relative;z-index:5;background:#fff;padding-right:252px}
+.services ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+.services li{border-right:1px solid #d6e4ee}
+.services a{--fg:var(--navy);display:block;height:100%;padding:26px 8px 28px clamp(16px,1.7vw,30px);color:var(--fg);transition:background .2s}
+.services svg{display:block;width:34px;height:34px;color:var(--icon,var(--tone));margin-bottom:14px}
+.services h2{margin:0;font-size:clamp(18px,1.55vw,24px);line-height:1.4;font-weight:700;letter-spacing:0;color:inherit}
+.services .en{display:block;margin-top:3px;font-size:clamp(12.5px,.88vw,15px);line-height:1.45;color:#3d5a78}
+.services p{margin-top:8px;font-size:14px;line-height:1.6;color:#3d5a78}
+.services a:hover,.services a:focus-visible{--fg:var(--on);background:var(--tone)}
+.services a:hover *,.services a:focus-visible *{color:var(--on)}
+body .services a:focus-visible{outline:3px solid var(--on)!important;outline-offset:-9px!important;box-shadow:none!important;border-radius:0}
+.home .support-launcher{bottom:max(46px,env(safe-area-inset-bottom));right:20px}
+
+@media(min-width:1001px) and (max-width:1420px){.services .en{min-height:2.9em}}
+@media(min-width:1001px) and (max-height:830px){
+  .world{min-height:416px}
+  .world-stage{--d:min(46vw,calc((100svh - 268px)*1.12));min-width:440px;top:24px}
+  .world-copy{padding:18px 0 22px}
+  .world h1{font-size:clamp(46px,min(6.5vw,10.6svh),108px)}
+  .world-en{margin-top:8px}
+  .world-go{margin-top:18px}
+  .world-go h2{margin-bottom:2px}
+  .world-go a{padding:2px 0}
+  .services a{padding-top:16px;padding-bottom:16px}
+  .services svg{width:28px;height:28px;margin-bottom:8px}
+  .services p{margin-top:3px}
+  .home .support-launcher{bottom:34px}
+}
+@media(max-width:1250px){.home main{min-height:calc(100svh - 86px)}}
+@media(max-width:1000px){
+  .world{display:block;padding-bottom:0;min-height:0}
+  .world-copy{padding:34px 0 0}
+  .world-stage{--d:min(86vw,600px);position:relative;top:auto;right:auto;min-width:0;margin:52px auto 24px}
+  .world-controls{position:relative;right:auto;top:auto;justify-content:center;padding:0 0 28px}
+  .services{padding:0 0 110px}
+  .services ul{display:block}
+  .services li{border-right:0;border-bottom:1px solid #d6e4ee}
+  .services a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 18px;padding:20px 6%!important}
+  .services svg{grid-row:1/4;margin:4px 0 0}
+  .services h2{font-size:21px}.services .en{font-size:15px}.services p{margin-top:4px;font-size:15px}
+  .home .support-launcher{bottom:16px;right:16px}
+}
+@media(max-width:760px){
+  .home{--edge:6%}
+  .world h1{font-size:min(13.6vw,72px)}
+  .spot-tag{padding:2px 7px 3px}.spot-zh{font-size:13px}.spot-en{font-size:12px}.spot-word{font-size:19px}
+  .spot:before{left:-4px;top:-4px;width:8px;height:8px;box-shadow:0 0 0 2px #01216999}
+  .spot-left .spot-tag{right:9px}.spot-right .spot-tag{left:9px}.spot-top .spot-tag{bottom:9px}.spot-bottom .spot-tag{top:9px}
+  .spot.is-active .spot-tag{padding:4px 9px 6px}
+  .world-go a{font-size:17px;padding:7px 0 5px}
+  .world-go ul{gap:0 22px}
+}
+@media(prefers-reduced-motion:reduce){.world-globe,.spot,.spot-tag,.services a{transition:none}}
