@@ -41,7 +41,10 @@ html[lang=en] .detail-hero h1{font-size:clamp(36px,4.4vw,64px);max-width:16em}
 html[lang=en] .world h1{letter-spacing:-.02em!important}
 @media(min-width:1001px){html[lang=en] .services h2{min-height:2.8em}}
 @media(max-width:1250px){html[lang=en] .header .nav-text br{display:none}}
-@media(max-width:760px){html[lang=en] .sp-title{font-size:min(10.4vw,54px);text-wrap:balance}html[lang=en] .sp-title>span:not(.sp-name){display:inline}html[lang=en] .world h1{font-size:min(14.5vw,76px)}}
+@media(max-width:760px){html[lang=en] .sp-title{font-size:min(10.4vw,54px);text-wrap:balance}html[lang=en] .sp-title>span{display:inline}html[lang=en] .world h1{font-size:min(14.5vw,76px)}}
 
 .chat-panel summary{padding:4px 0}
 @media(max-width:360px){html[lang=en] .destination-grid{grid-template-columns:minmax(0,1fr)}html[lang=en] .destination{min-height:120px}}
+/* the title is the first thing in the hero: even space above and below it */
+.detail-hero{padding-top:72px}
+@media(max-width:760px){.detail-hero{padding-top:44px}}
