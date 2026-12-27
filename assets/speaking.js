@@ -76,6 +76,18 @@
     g.closePath();
   }
 
+  /* Situations: on wide screens one is always open; on phones each opens and closes in place. */
+  const scenes = document.querySelector('.sp-scenes');
+  if (scenes) {
+    const wide = matchMedia('(min-width:900px)'), tabs = [...scenes.querySelectorAll('h3 button')];
+    const set = (tab, on) => { tab.setAttribute('aria-expanded', on); document.getElementById(tab.getAttribute('aria-controls')).classList.toggle('is-open', on); };
+    const only = tab => tabs.forEach(other => set(other, other === tab));
+    const isOpen = tab => tab.getAttribute('aria-expanded') === 'true';
+    tabs.forEach(tab => tab.addEventListener('click', () => wide.matches ? only(tab) : set(tab, !isOpen(tab))));
+    wide.addEventListener('change', () => { if (wide.matches) only(tabs.find(isOpen) || tabs[0]); });
+    only(tabs[0]); scenes.classList.add('is-live');
+  }
+
   /* Chat buttons open the site's own help panel; without it the link still opens the chat page. */
   document.querySelectorAll('[data-open-chat]').forEach(link => link.addEventListener('click', event => {
     const launcher = document.querySelector('.support-launcher'), panel = document.querySelector('.chat-panel');
