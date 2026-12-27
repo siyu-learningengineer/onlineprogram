@@ -48,3 +48,14 @@ html[lang=en] .world h1{letter-spacing:-.02em!important}
 /* the title is the first thing in the hero: even space above and below it */
 .detail-hero{padding-top:72px}
 @media(max-width:760px){.detail-hero{padding-top:44px}}
+/* Joint programmes: a typeset name where there is no logo, and what the tuition covers */
+.jp-word{flex-direction:column;text-align:center;font-size:20px;line-height:1.45;font-weight:700;color:#0d294b;text-wrap:balance;word-break:keep-all}
+.jp-word.jp-logo-dark{color:#fff}
+.jp-word.jp-logo-light{font-size:17px}
+html[lang=en] .jp-word{font-size:16px;font-weight:400}
+.joint-page .jp-fee-note{margin:-8px 0 18px;font-size:15px;line-height:1.7;color:#324e68}
+.joint-page .jp-pair figure>.jp-logo{height:auto;min-height:88px}
+.joint-page .jp-logo img{height:58px}
+@media(max-width:1180px){.jp-word{font-size:16px;padding:10px 6px}.jp-word.jp-logo-light{font-size:15px}html[lang=en] .jp-word{font-size:14px}.jp-word.jp-word{word-break:normal}.joint-page .jp-pair figure>.jp-logo{min-height:96px}}
+.joint-page .jp-fee .jp-ask,.joint-page .jp-fee .jp-ask>span{font-size:18px;font-weight:700;color:#012169}
+html[lang=en] .joint-page .jp-fee .jp-ask{font-weight:400}
