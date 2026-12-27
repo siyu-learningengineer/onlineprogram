@@ -1,6 +1,6 @@
 /* Homepage globe: a real-time Earth (one WebGL shader, no libraries).
    It turns continuously and carries a label for every study destination, in the page's language.
-   Drag to spin it any way round; point at a label or at the list to stop on that place. */
+   Drag to spin it any way round. Choosing a place in the list flies there and stays; the button beside it opens the page. */
 (() => {
   const EN = document.documentElement.lang === 'en';
   const ASSETS = document.currentScript.src.replace(/home\.js.*$/, '');
@@ -11,7 +11,8 @@
   const stage = hero.querySelector('.world-stage');
   const toggle = hero.querySelector('.world-toggle');
   const steps = [...hero.querySelectorAll('[data-turn]')];
-  const links = [...hero.querySelectorAll('.world-go a')];
+  const links = [...hero.querySelectorAll('.world-go button')];
+  const go = hero.querySelector('.world-link'), goText = go.firstElementChild, goAll = [go.getAttribute('href'), goText.textContent];
   const ctx = overlay.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const RAD = Math.PI / 180;
@@ -42,7 +43,7 @@
   let W = 0, H = 0, dpr = 1, gpr = 1, quality = 1, settled = false, cx = 0, cy = 0, R = 0;
   const slow = { sum: 0, n: 0, before: 0, quality: 1 };
   let speed = 0, tiltSpeed = 0, flight = null, active = null, dwellUntil = 0, restUntil = 0, last = 0;
-  let paused = reduced.matches, held = null, overGlobe = false, drag = null, dragged = false;
+  let paused = reduced.matches, held = null, chosen = null, overGlobe = false, drag = null, dragged = false;
   let gapX = 13, visible = true, frame = 0, gl = null, uniforms = null, ready = false;
 
   const measure = s => { s.w = s.tag.offsetWidth; s.h = s.tag.offsetHeight; };
@@ -202,7 +203,7 @@
         const x = cx + p[0]*R, y = cy - p[1]*R;
         if (pen) ctx.lineTo(x, y); else ctx.moveTo(x, y); pen = true;
       });
-      ctx.lineWidth = on ? 2.5 : 1; ctx.strokeStyle = on ? '#fff' : '#ffffff73'; ctx.stroke();
+      ctx.lineWidth = on ? 2.5 : 1; ctx.strokeStyle = on ? '#ffcf70' : '#ffffff73'; ctx.stroke();
     });
   }
 
@@ -267,7 +268,7 @@
 
   /* Pointer: labels, destination list, dragging ------------------------- */
   function hold(page, only) { held = page; highlight(only ? [only] : spots.filter(s => s.page === page)); wake(); }
-  function letGo() { held = null; dwellUntil = performance.now() + 900; restUntil = performance.now() + 900; wake(); }
+  function letGo() { if (chosen) { hold(chosen); return; } held = null; dwellUntil = performance.now() + 900; restUntil = performance.now() + 900; wake(); }
   const mouse = fn => event => { if (event.pointerType !== 'touch') fn(event); };
   spots.forEach(s => {
     s.el.addEventListener('pointerenter', mouse(() => { if (!drag) hold(s.page, s); }));
@@ -275,14 +276,21 @@
     s.el.addEventListener('dragstart', event => event.preventDefault());
     s.el.addEventListener('click', event => { if (dragged) event.preventDefault(); });
   });
-  links.forEach(a => {
-    const go = () => {
-      const targets = spots.filter(s => s.page === a.dataset.page);
-      hold(a.dataset.page); flyTo(targets.reduce((n, s) => n + s.lat, 0)/targets.length, targets.reduce((n, s) => n + s.lon, 0)/targets.length);
-    };
-    a.addEventListener('pointerenter', mouse(go)); a.addEventListener('pointerleave', mouse(letGo));
-    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) go(); }); a.addEventListener('blur', letGo);
-  });
+  /* Choosing a destination: the globe goes there and waits, and the button now leads to that page. */
+  const THE = { usa: 'the United States', uk: 'the United Kingdom' };
+  function choose(page) {
+    chosen = page;
+    links.forEach(b => b.setAttribute('aria-pressed', b.dataset.page === page));
+    if (page) {
+      const name = links.find(b => b.dataset.page === page).textContent.replace(/\s*[（(].*$/, '');
+      go.setAttribute('href', page + '.html');
+      goText.textContent = EN ? 'Study in ' + (THE[page] || name.replace(/^Mainland/, 'mainland')) : '了解' + name + '留学';
+      const targets = spots.filter(s => s.page === page), mid = key => targets.reduce((n, s) => n + s[key], 0)/targets.length;
+      hold(page); flyTo(mid('lat'), mid('lon'));
+    } else { go.setAttribute('href', goAll[0]); goText.textContent = goAll[1]; letGo(); }
+    apply();
+  }
+  links.forEach(b => b.addEventListener('click', () => choose(chosen === b.dataset.page ? null : b.dataset.page)));
   stage.addEventListener('pointerenter', mouse(() => { overGlobe = true; }));
   stage.addEventListener('pointerleave', mouse(() => { overGlobe = false; }));
   stage.addEventListener('pointerdown', event => {
@@ -294,7 +302,7 @@
     if (!drag) return;
     if (!dragged) {
       if (Math.hypot(event.clientX - drag.x0, event.clientY - drag.y0) < 5) return;
-      dragged = true; held = null; stage.classList.add('is-held');
+      dragged = true; held = chosen = null; choose(null); stage.classList.add('is-held');
       try { stage.setPointerCapture(event.pointerId); } catch (_) {}
     }
     const now = performance.now(), dt = Math.max(.008, (now - drag.t)/1000), k = 57.3/R;
@@ -312,6 +320,7 @@
 
   // Arrow buttons do everything dragging does, for keyboards, switches and single taps.
   steps.forEach(button => button.addEventListener('click', () => {
+    if (chosen) choose(null);
     const [lon, tilt] = button.dataset.turn.split(',').map(Number);
     const end = Math.max(-88, Math.min(88, view.tilt + tilt));
     speed = tiltSpeed = 0; restUntil = performance.now() + 4000;
@@ -321,13 +330,14 @@
   }));
 
   function apply() {
-    toggle.classList.toggle('is-paused', paused);
-    toggle.querySelector('span').textContent = EN ? (paused ? 'Spin' : 'Pause') : (paused ? '转动' : '暂停');
-    toggle.setAttribute('aria-label', EN ? (paused ? 'Spin the globe' : 'Pause the globe') : (paused ? '转动地球' : '暂停转动地球'));
+    const still = paused || !!chosen;
+    toggle.classList.toggle('is-paused', still);
+    toggle.querySelector('span').textContent = EN ? (still ? 'Spin' : 'Pause') : (still ? '转动' : '暂停');
+    toggle.setAttribute('aria-label', EN ? (still ? 'Spin the globe' : 'Pause the globe') : (still ? '转动地球' : '暂停转动地球'));
     wake();
   }
   toggle.closest('.world-controls').hidden = false;
-  toggle.addEventListener('click', () => { paused = !paused; apply(); });
+  toggle.addEventListener('click', () => { if (chosen) { paused = false; choose(null); } else { paused = !paused; apply(); } });
   reduced.addEventListener('change', () => { paused = reduced.matches; apply(); });
   document.addEventListener('visibilitychange', () => { last = 0; wake(); });
   new ResizeObserver(() => { layout(); wake(); }).observe(hero);

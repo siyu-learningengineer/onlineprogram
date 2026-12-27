@@ -2,11 +2,13 @@
 @font-face{font-family:'OP Greeting';font-weight:100 900;font-display:swap;src:url(fonts/greeting-ko.woff2) format('woff2');unicode-range:U+AC00-D7AF}
 @font-face{font-family:'OP Greeting';font-weight:100 900;font-display:swap;src:url(fonts/greeting-ja.woff2) format('woff2');unicode-range:U+3040-30FF}
 
-.home{--navy:#012169;--sky:#4b9cd3;--edge:max(5%,calc((100vw - 1740px)/2))}
+.home{--navy:#012169;--sky:#4b9cd3;--gold:#ffcf70;--edge:max(5%,calc((100vw - 1740px)/2))}
 .home main{display:flex;flex-direction:column;min-height:calc(100svh - 92px)}
 
-.world{--halo:1.,1.,1.;position:relative;margin-top:-1px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:470px;padding:0 var(--edge);overflow:clip;color:var(--navy);
-  background:linear-gradient(#4b9cd3 0,#7dbbe3 34%,#b9dcf1 68%,#e9f5fc 100%)}
+.world{--halo:.62,.74,1.;position:relative;margin-top:-1px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:470px;padding:0 var(--edge);overflow:clip;color:#fff;
+  background:linear-gradient(#0a1c55 0,#1f2468 30%,#4b2b72 56%,#8a3a69 76%,#cf6155 91%,#f39a5b 100%)}
+/* A light line keeps the header apart from the dawn sky. */
+body.home .header{border-bottom-color:#fff}
 .world-globe,.world-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .world-globe{-webkit-mask-image:linear-gradient(transparent,#000 72px);mask-image:linear-gradient(transparent,#000 72px);opacity:0;transition:opacity .9s}
 .is-live .world-globe{opacity:1}
@@ -15,14 +17,22 @@
 .world:not(.is-live) :is(.world-stage,.world-lines){opacity:0;pointer-events:none}
 .world:not(.is-live) .world-controls{visibility:hidden}
 .world-copy{position:relative;z-index:3;padding:28px 0 34px}
-.world h1{margin:0;font-size:clamp(46px,min(6.5vw,12.2svh),108px);line-height:1.18;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.world h1{margin:0;font-size:clamp(38px,min(4.5vw,8.6svh),72px);line-height:1.24;font-weight:700;letter-spacing:-.02em;color:#fff}
 .world h1 span{display:block;white-space:nowrap}
 .world-en{margin:14px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.3;color:var(--navy)}
 .world-go{margin-top:clamp(20px,4svh,40px);max-width:560px}
-.world-go h2{margin:0 0 8px;font-size:17px;line-height:1.6;font-weight:700;letter-spacing:0;color:var(--navy)}
-.world-go ul{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0;list-style:none}
-.world-go a{display:block;padding:4px 0;font-size:18px;line-height:1.6;color:var(--navy);border-bottom:2px solid transparent}
-.world-go a:hover,.world-go a.is-here{border-color:var(--navy)}
+.world-go h2{margin:0 0 12px;font-size:17px;line-height:1.6;font-weight:700;letter-spacing:0;color:#fff}
+.world-go ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.world-go button{min-height:40px;padding:6px 16px;border:1px solid #ffffff8c;border-radius:20px;background:#ffffff14;color:#fff;font-size:16px;line-height:1.5;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.world-go button:hover{border-color:#fff;background:#ffffff33}
+.world-go button.is-here{border-color:var(--gold)}
+.world-go button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--navy)}
+.world-go button:focus-visible,.world-link:focus-visible{border-radius:26px}
+.world-link{display:inline-flex;align-items:center;gap:12px;min-height:50px;margin-top:24px;padding:8px 24px;border-radius:26px;background:#fff;color:var(--navy);font-size:17px;line-height:1.5;font-weight:700;transition:background .2s}
+html[lang=en] .world-link{font-weight:400}
+.world-link svg{width:20px;height:20px;transition:transform .2s}
+.world-link:hover{background:var(--gold)}
+.world-link:hover svg{transform:translateX(4px)}
 .world-stage{--d:min(47vw,calc((100svh - 254px)*1.08));position:absolute;z-index:3;top:34px;right:max(84px,calc(var(--edge) + 14px));width:var(--d);min-width:500px;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .world-stage.is-held{cursor:grabbing}
 .world-stage.is-held .spot{pointer-events:none}
@@ -39,7 +49,8 @@
 .spot-word{display:none;font-size:25px;line-height:1.35;font-weight:700}
 .spot-name{display:block;font-size:16px;font-weight:700}
 .spot.is-active{z-index:2;color:var(--navy)}
-.spot.is-active .spot-tag{padding:7px 14px 9px;background:#fff;box-shadow:0 8px 26px #01163a66}
+.spot.is-active:before{background:var(--gold)}
+.spot.is-active .spot-tag{padding:7px 14px 9px;background:var(--gold);box-shadow:0 8px 26px #01163a66}
 .spot.is-active .spot-word{display:block}
 .spot:hover{z-index:3}
 .home .spot-word{font-family:'OP Latin','Microsoft YaHei','微软雅黑','PingFang SC','OP Greeting','Noto Sans SC',sans-serif!important}
@@ -49,35 +60,42 @@
 .spot.is-tucked .spot-tag{opacity:0;visibility:hidden}
 .world-controls{position:absolute;z-index:4;right:24px;top:14px;display:flex;gap:6px}
 .world-controls[hidden]{display:none}
-.world-controls button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:40px;min-height:40px;padding:0 11px;border:1px solid #012169;border-radius:20px;background:#fff;color:#012169;font-size:15px;font-weight:700;cursor:pointer}
-.world-controls button:hover{background:#012169;color:#fff}
+.world-controls button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:40px;min-height:40px;padding:0 11px;border:1px solid #ffffff8c;border-radius:20px;background:#14205fe0;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.world-controls button:hover{border-color:#fff;background:#fff;color:#012169}
 .world-controls button:focus-visible{border-radius:20px}
 .world-controls svg{width:14px;height:14px;fill:currentColor}
 .world-toggle .icon-play,.world-toggle.is-paused .icon-pause{display:none}
 .world-toggle.is-paused .icon-play{display:inline}
 
-/* Services. The last 252px stay free: the chat button sits there. */
-.services{position:relative;z-index:5;background:#fff;padding-right:252px}
+/* Services: one colour each, along the horizon. The last 252px stay free for the chat button. */
+.services{position:relative;z-index:5;background:#13235f;padding-right:252px}
 .services ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
-.services li{border-right:1px solid #d6e4ee}
-.services a{--fg:var(--navy);display:block;height:100%;padding:26px 8px 28px clamp(16px,1.7vw,30px);color:var(--fg);transition:background .2s}
-.services svg{display:block;width:34px;height:34px;color:var(--icon,var(--tone));margin-bottom:14px}
-.services h2{margin:0;font-size:clamp(18px,1.55vw,24px);line-height:1.4;font-weight:700;letter-spacing:0;color:inherit}
-.services p{margin-top:8px;font-size:14px;line-height:1.6;color:#3d5a78}
-.services a:hover,.services a:focus-visible{--fg:var(--on);background:var(--tone)}
-.services a:hover *,.services a:focus-visible *{color:var(--on)}
-body .services a:focus-visible{outline:3px solid var(--on)!important;outline-offset:-9px!important;box-shadow:none!important;border-radius:0}
+.services li:nth-of-type(3){--step:#00646f}
+.services li:nth-of-type(4){--step:#2a4d96}
+.services li:nth-of-type(5){--step:#543c8d}
+.services li:nth-of-type(6){--step:#87336a}
+.services li:nth-of-type(7){--step:#a0452f}
+/* Gold rises from below; the arrow says the whole panel is a link. */
+.services a{position:relative;display:block;height:100%;padding:26px 8px 28px clamp(16px,1.7vw,30px);color:#fff;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 0 no-repeat var(--step);transition:background-size .28s ease-out,color .15s}
+.services svg{display:block;width:32px;height:32px;color:var(--gold);margin-bottom:14px;transition:color .15s}
+.services h2{margin:0;font-size:clamp(18px,1.45vw,22px);line-height:1.4;font-weight:700;letter-spacing:0;color:inherit}
+.services p{margin-top:8px;font-size:15px;line-height:1.6;color:#fff;transition:color .15s}
+.services a:after{content:'';position:absolute;right:26px;top:36px;width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-8px) rotate(45deg);opacity:0;transition:transform .28s,opacity .2s}
+.services a:hover,.services a:focus-visible{color:var(--navy);background-size:100% 100%}
+.services a:hover *,.services a:focus-visible *{color:var(--navy)}
+.services a:hover:after,.services a:focus-visible:after{transform:rotate(45deg);opacity:1}
+body .services a:focus-visible{outline:3px solid var(--navy)!important;outline-offset:-9px!important;box-shadow:none!important;border-radius:0}
 .home .support-launcher{bottom:max(46px,env(safe-area-inset-bottom));right:20px}
 
 @media(min-width:1001px) and (max-height:830px){
   .world{min-height:416px}
   .world-stage{--d:min(46vw,calc((100svh - 234px)*1.1));min-width:440px;top:24px}
   .world-copy{padding:18px 0 22px}
-  .world h1{font-size:clamp(46px,min(6.5vw,10.6svh),108px)}
   .world-en{margin-top:8px}
   .world-go{margin-top:18px}
-  .world-go h2{margin-bottom:2px}
-  .world-go a{padding:2px 0}
+  .world-go h2{margin-bottom:8px}
+  .world-go ul{gap:8px}
+  .world-link{margin-top:16px;min-height:46px}
   .services a{padding-top:16px;padding-bottom:16px}
   .services svg{width:28px;height:28px;margin-bottom:8px}
   .services p{margin-top:3px}
@@ -89,22 +107,21 @@ body .services a:focus-visible{outline:3px solid var(--on)!important;outline-off
   .world-copy{padding:34px 0 0}
   .world-stage{--d:min(86vw,600px);position:relative;top:auto;right:auto;min-width:0;margin:52px auto 24px}
   .world-controls{position:relative;right:auto;top:auto;justify-content:center;padding:0 0 28px}
-  .services{padding:0 0 110px}
+  .services{padding:0 0 110px;background:#13235f}
   .services ul{display:block}
-  .services li{border-right:0;border-bottom:1px solid #d6e4ee}
   .services a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 18px;padding:20px 6%!important}
   .services svg{grid-row:1/3;margin:2px 0 0}
+  .services a:after{top:calc(50% - 5px);right:7%;transform:rotate(45deg);opacity:1}
   .services h2{font-size:21px}.services p{margin-top:4px;font-size:15px}
   .home .support-launcher{bottom:16px;right:16px}
 }
 @media(max-width:760px){
   .home{--edge:6%}
-  .world h1{font-size:min(13.6vw,72px)}
+  .world h1{font-size:min(11vw,58px)}
   .spot-tag{padding:3px 8px 4px}.spot-name{font-size:14px}.spot-word{font-size:19px}
   .spot:before{left:-4px;top:-4px;width:8px;height:8px;box-shadow:0 0 0 2px #01216999}
   .spot-left .spot-tag{right:9px}.spot-right .spot-tag{left:9px}.spot-top .spot-tag{bottom:9px}.spot-bottom .spot-tag{top:9px}
   .spot.is-active .spot-tag{padding:4px 9px 6px}
-  .world-go a{font-size:17px;padding:7px 0 5px}
-  .world-go ul{gap:0 22px}
+  .world-go button{min-height:44px}
 }
-@media(prefers-reduced-motion:reduce){.world-globe,.spot,.spot-tag,.services a{transition:none}}
+@media(prefers-reduced-motion:reduce){.world-globe,.spot,.spot-tag,.services *,.services a:after,.world-link svg{transition:none}}
